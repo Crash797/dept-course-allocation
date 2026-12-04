@@ -51,3 +51,18 @@ CREATE TABLE allocation (
     FOREIGN KEY (staff_id)    REFERENCES staff(staff_id)
 );
 
+CREATE TABLE choice (
+    staff_id     INT NOT NULL,
+    term_id      INT NOT NULL,
+    choice_rank  TINYINT  NOT NULL CHECK (choice_rank BETWEEN 1 AND 7),
+    offering_id  INT NOT NULL,
+    PRIMARY KEY (staff_id, term_id, choice_rank),
+    UNIQUE (staff_id, term_id, offering_id),
+    FOREIGN KEY (staff_id)    REFERENCES staff(staff_id),
+    FOREIGN KEY (term_id)     REFERENCES terms(term_id),
+    FOREIGN KEY (offering_id) REFERENCES offerings(offering_id)
+);
+
+
+
+
